@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রিমিয়াম লগইন - Firebase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e0f7ff 0%, #a6d5ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 123, 255, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #1e88e5, #42a5f5);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1565c0;
+            font-size: 14px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 2px solid #bbdefb;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #1976d2;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: #2196f3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+            outline: none;
+        }
+        
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 40px;
+            color: #64b5f6;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .remember {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember input {
+            margin-right: 8px;
+            accent-color: #1976d2;
+        }
+        
+        .forgot a {
+            color: #1976d2;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .forgot a:hover {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, #1976d2, #2196f3);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(25, 118, 210, 0.3);
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to right, #1565c0, #1976d2);
+            box-shadow: 0 6px 15px rgba(25, 118, 210, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: #90caf9;
+            font-size: 14px;
+        }
+        
+        .separator::before,
+        .separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #bbdefb;
+        }
+        
+        .separator::before {
+            margin-right: .5em;
+        }
+        
+        .separator::after {
+            margin-left: .5em;
+        }
+        
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e3f2fd;
+            border: 2px solid #bbdefb;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-btn i {
+            color: #1976d2;
+            font-size: 20px;
+        }
+        
+        .signup-link {
+            text-align: center;
+            font-size: 14px;
+            color: #424242;
+        }
+        
+        .signup-link a {
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .signup-link a:hover {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+        
+        .premium-features {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+        
+        .premium-features h3 {
+            color: #1565c0;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        
+        .feature {
+            text-align: center;
+            width: 30%;
+            padding: 10px;
+        }
+        
+        .feature i {
+            background: linear-gradient(to right, #1976d2, #2196f3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .feature p {
+            font-size: 12px;
+            color: #1976d2;
+        }
+        
+        .message {
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background-color: #e3f2fd;
+            color: #1976d2;
+            border: 1px solid #bbdefb;
+        }
+        
+        .error {
+            background-color: #ffebee;
+            color: #d32f2f;
+            border: 1px solid #ffcdd2;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .feature {
+                width: 50%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Firebase App (core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <!-- Firebase Authentication -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>প্রিমিয়াম এক্সেস</h1>
+            <p>আপনার অ্যাকাউন্টে সাইন ইন করুন</p>
+        </div>
+        
+        <div class="form-container">
+            <div id="message" class="message"></div>
+            
+            <div class="input-group">
+                <label for="email">ইমেইল অ্যাড্রেস</label>
+                <input type="email" id="email" placeholder="আপনার ইমেইল দিন">
+                <i class="fas fa-envelope"></i>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">পাসওয়ার্ড</label>
+                <input type="password" id="password" placeholder="আপনার পাসওয়ার্ড দিন">
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <div class="remember-forgot">
+                <div class="remember">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">আমাকে মনে রাখুন</label>
+                </div>
+                <div class="forgot">
+                    <a href="#" id="resetPassword">পাসওয়ার্ড ভুলে গেছেন?</a>
+                </div>
+            </div>
+            
+            <button class="btn" id="loginBtn">লগইন</button>
+            
+            <div class="separator">অথবা দিয়ে続く</div>
+            
+            <div class="social-login">
+                <div class="social-btn" id="googleLogin">
+                    <i class="fab fa-google"></i>
+                </div>
+                <div class="social-btn" id="facebookLogin">
+                    <i class="fab fa-facebook-f"></i>
+                </div>
+                <div class="social-btn">
+                    <i class="fab fa-twitter"></i>
+                </div>
+            </div>
+            
+            <div class="signup-link">
+                অ্যাকাউন্ট নেই? <a href="#" id="signupLink">এখনই নিবন্ধন করুন</a>
+            </div>
+            
+            <div class="premium-features">
+                <h3>প্রিমিয়াম সদস্যতা সুবিধা</h3>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-rocket"></i>
+                        <p>দ্রুত সাপোর্ট</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>উন্নত সুরক্ষা</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-crown"></i>
+                        <p>এক্সক্লুসিভ কনটেন্ট</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase কনফিগারেশন - এখানে আপনার নিজের Firebase কনফিগারেশন যোগ করুন
+        const firebaseConfig = {
+  apiKey: "AIzaSyD6ao4Hd-XG9SiBOZFHGCZs_0xdlyelDKg",
+  authDomain: "mqndjueii.firebaseapp.com",
+  databaseURL: "https://mqndjueii-default-rtdb.firebaseio.com",
+  projectId: "mqndjueii",
+  storageBucket: "mqndjueii.firebasestorage.app",
+  messagingSenderId: "252977114250",
+  appId: "1:252977114250:web:9431d076ace5372408d173",
+  measurementId: "G-WY6YFKZ2MX"
+        };
+        
+        // Firebase ইনিশিয়ালাইজেশন
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        
+        // DOM এলিমেন্টস
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupLink = document.getElementById('signupLink');
+        const resetPassword = document.getElementById('resetPassword');
+        const messageDiv = document.getElementById('message');
+        
+        // লগইন ফাংশন
+        loginBtn.addEventListener('click', () => {
+            const email = emailInput.value;
+            const password = passwordInput.value;
+            
+            if (!email || !password) {
+                showMessage('দয়া করে ইমেইল এবং পাসওয়ার্ড প্রদান করুন', 'error');
+                return;
+            }
+            
+            // লগইন প্রক্রিয়া
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> লগইন হচ্ছে...';
+            loginBtn.disabled = true;
+            
+            auth.signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    // লগইন সফল
+                    showMessage('লগইন সফল হয়েছে!', 'success');
+                    // এখানে ব্যবহারকারীকে ড্যাশবোর্ডে redirect করতে পারেন
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html'; // আপনার ড্যাশবোর্ড পেজ
+                    }, 1500);
+                })
+                .catch((error) => {
+                    // লগইন ব্যর্থ
+                    loginBtn.innerHTML = 'লগইন';
+                    loginBtn.disabled = false;
+                    
+                    const errorCode = error.code;
+                    let errorMessage = 'লগইন ব্যর্থ হয়েছে';
+                    
+                    if (errorCode === 'auth/user-not-found') {
+                        errorMessage = 'এই ইমেইলে কোনো অ্যাকাউন্ট নেই';
+                    } else if (errorCode === 'auth/wrong-password') {
+                        errorMessage = 'পাসওয়ার্ড ভুল হয়েছে';
+                    } else if (errorCode === 'auth/invalid-email') {
+                        errorMessage = 'ইমেইল ঠিকানা সঠিক নয়';
+                    }
+                    
+                    showMessage(errorMessage, 'error');
+                });
+        });
+        
+        // নিবন্ধন লিঙ্ক
+        signupLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = emailInput.value;
+            
+            if (!email) {
+                showMessage('দয়া করে ইমেইল প্রদান করুন', 'error');
+                return;
+            }
+            
+            auth.createUserWithEmailAndPassword(email, passwordInput.value)
+                .then((userCredential) => {
+                    showMessage('নিবন্ধন সফল হয়েছে! আপনি এখন লগইন করতে পারেন', 'success');
+                })
+                .catch((error) => {
+                    const errorCode = error.code;
+                    let errorMessage = 'নিবন্ধন ব্যর্থ হয়েছে';
+                    
+                    if (errorCode === 'auth/email-already-in-use') {
+                        errorMessage = 'এই ইমেইলটি ইতিমধ্যে ব্যবহৃত হয়েছে';
+                    } else if (errorCode === 'auth/weak-password') {
+                        errorMessage = 'পাসওয়ার্ডটি আরও শক্তিশালী করুন';
+                    }
+                    
+                    showMessage(errorMessage, 'error');
+                });
+        });
+        
+        // পাসওয়ার্ড রিসেট
+        resetPassword.addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = emailInput.value;
+            
+            if (!email) {
+                showMessage('দয়া করে আপনার ইমেইলটি লিখুন', 'error');
+                return;
+            }
+            
+            auth.sendPasswordResetEmail(email)
+                .then(() => {
+                    showMessage('পাসওয়ার্ড রিসেট লিঙ্কটি আপনার ইমেইলে পাঠানো হয়েছে', 'success');
+                })
+                .catch((error) => {
+                    showMessage('পাসওয়ার্ড রিসেট করতে সমস্যা হয়েছে', 'error');
+                });
+        });
+        
+        // মেসেজ প্রদর্শন ফাংশন
+        function showMessage(message, type) {
+            messageDiv.textContent = message;
+            messageDiv.className = 'message ' + type;
+            messageDiv.style.display = 'block';
+            
+            // 5 সেকেন্ড পর মেসেজ автоматически隐藏
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // কী-প্রেস ইভেন্ট যোগ করা
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
